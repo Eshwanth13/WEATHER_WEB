@@ -41,31 +41,85 @@ function Searchbox(){
         setcity("");
         setweather(ini);
     }
-    return(
-    <div className="search-box">
-        <h1>Search For The Weather</h1>
-        <form onSubmit={handlesubmit}>
-            <TextField id="outlined-basic" label="city-name" variant="outlined" value={city} onChange={handlechange} required InputLabelProps={{
-    style: { color: "white", fontSize: "18px" }  
-  }}
- />
+    return (
+        <div className="search-box">
+            <h1>Weather Finder</h1>
+            <form onSubmit={handlesubmit} className="search-form">
+                <TextField 
+                    id="outlined-basic" 
+                    label="Enter City Name" 
+                    variant="outlined" 
+                    value={city} 
+                    onChange={handlechange} 
+                    required 
+                    fullWidth
+                    InputLabelProps={{ style: { color: "var(--text-muted)" } }}
+                    sx={{
+                        '& .MuiOutlinedInput-root': {
+                            '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.2)' },
+                            '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.4)' },
+                            '&.Mui-focused fieldset': { borderColor: 'var(--accent)' },
+                        },
+                        '& .MuiInputBase-input': { color: 'var(--text-main)' }
+                    }}
+                />
+                
+                <Button 
+                    type="submit" 
+                    variant="contained" 
+                    className="action-btn"
+                    disableElevation
+                >
+                    SEARCH
+                </Button>
+            </form>
 
-            <br></br>
-            <br></br>
-            <Button type="submit" variant="contained">SEARCH</Button>
-            <hr></hr>
-            <div className="data">
-                <h2>Weather Data</h2>
-                <p>Temperature: {weather.temp} °C</p>
-                <p>Max Temperature: {weather.temp_max} °C</p>
-                <p>Min Temperature: {weather.temp_min} °C</p>
-                <p>Humidity: {weather.humidity} %</p>
-                <p>Pressure: {weather.pressure} hPa</p>
-                <p>Feels Like: {weather.feels_like} °C</p>
-                <Button onClick={()=>resetfun()} variant="contained">RESET</Button>
+            <div className={`data-container ${weather.temp !== 0 ? 'visible' : ''}`}>
+                <div className="main-temp">
+                    <h2>{weather.temp}°C</h2>
+                    <p className="feels-like">Feels like {weather.feels_like}°C</p>
+                </div>
+                
+                <div className="data-grid">
+                    <div className="data-card">
+                        <span className="icon">🌡️</span>
+                        <div className="info">
+                            <span className="label">Max Temp</span>
+                            <span className="value">{weather.temp_max}°C</span>
+                        </div>
+                    </div>
+                    <div className="data-card">
+                        <span className="icon">❄️</span>
+                        <div className="info">
+                            <span className="label">Min Temp</span>
+                            <span className="value">{weather.temp_min}°C</span>
+                        </div>
+                    </div>
+                    <div className="data-card">
+                        <span className="icon">💧</span>
+                        <div className="info">
+                            <span className="label">Humidity</span>
+                            <span className="value">{weather.humidity}%</span>
+                        </div>
+                    </div>
+                    <div className="data-card">
+                        <span className="icon">🌪️</span>
+                        <div className="info">
+                            <span className="label">Pressure</span>
+                            <span className="value">{weather.pressure} hPa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <Button 
+                    onClick={resetfun} 
+                    variant="outlined" 
+                    className="reset-btn"
+                >
+                    RESET
+                </Button>
             </div>
-        </form>
-    </div>
+        </div>
     );
 }
 export default Searchbox;

@@ -1,116 +1,195 @@
-html, body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  min-height: 100vh;
-  width: 100%;
-  background-color: black; /* solid black for all screen sizes */
-  font-family: 'Poppins', sans-serif;
-}
-
-body {
-  display: grid;
-  place-items: center;
-  scrollbar-gutter: stable both-edges;
-  overflow-x: hidden;
-}
-
-
-/* --- Main box --- */
+/* --- Main Box (Glassmorphism) --- */
 .search-box {
-  background: #4c4949;
-  /* consistent, symmetric padding */
-  padding: 2rem;
-  border-radius: 20px;
-  box-shadow: 0 0 30px rgba(255, 215, 0, 0.25);
-  /* clamp keeps it perfectly centered & responsive */
-  width: clamp(320px, 92vw, 560px);
-  margin-inline: auto;         /* horizontal centering safety */
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3rem 2.5rem;
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  width: clamp(320px, 90vw, 500px);
+  margin: 0 auto;
   text-align: center;
-  animation: fadeIn 0.9s ease-in-out;
-  transition: transform 0.3s ease;
+  animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* (Optional) Remove hover scale to avoid micro “nudge” on narrow screens */
-/* .search-box:hover { transform: scale(1.02); } */
-
-/* Headings */
 .search-box h1 {
-  font-size: 2.4rem;
-  color: #ffd700;
-  margin-bottom: 1.25rem;
-  letter-spacing: 2px;
-  text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+  letter-spacing: -0.5px;
 }
 
-.search-box h2 {
-  font-size: 1.8rem;
-  margin-top: 1.25rem;
-  color: #ffcc00;
-  border-bottom: 2px solid rgba(255, 215, 0, 0.4);
-  padding-bottom: 0.5rem;
-  display: inline-block;
+/* Form Styles */
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
 }
 
-/* Weather Data */
-.data p {
-  font-size: 1.2rem;
-  margin: 0.6rem 0;
-  color: #e0e0e0;
-  transition: color 0.3s ease;
-}
-.data p:hover { color: #ffd700; }
-
-/* MUI TextField */
-.search-box .MuiOutlinedInput-root {
-  color: #f5f5f5;
-  font-size: 1.2rem;
-  background: rgba(74, 57, 57, 0.8);
-  border-radius: 12px;
-  box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
-  padding: 6px 12px;
-}
-.search-box .MuiOutlinedInput-notchedOutline { border-color: #d8d5c5; }
-.search-box .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline { border-color: #e3ded6; }
-.search-box .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
-  border-color: #FFCC00;
-  box-shadow: 0 0 12px rgba(10, 9, 1, 0.7);
-}
-/* White placeholder so it’s visible on dark */
-.search-box input::placeholder {
-  color: #ffffff !important;
-  opacity: 0.9;
-  font-size: 1.1rem;
-}
-
-/* Buttons */
-.MuiButton-root {
-  background: #ffd700 !important;
-  color: #111 !important;
-  font-weight: bold;
-  border-radius: 12px !important;
-  padding: 0.7rem 1.5rem !important;
+/* Material UI Overrides via class */
+.action-btn.MuiButton-root {
+  background: var(--accent) !important;
+  color: #fff !important;
+  padding: 0.8rem 0 !important;
   font-size: 1.1rem !important;
-  margin: 0.5rem;
-  box-shadow: 0 0 15px rgba(255, 215, 0, 0.35);
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  text-transform: none !important;
   transition: all 0.3s ease !important;
+  box-shadow: 0 4px 14px 0 rgba(14, 165, 233, 0.39) !important;
 }
-.MuiButton-root:hover {
-  background: #ffcc00 !important;
+
+.action-btn.MuiButton-root:hover {
+  background: var(--accent-hover) !important;
   transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5) !important;
 }
 
-/* Animation */
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to   { opacity: 1; transform: scale(1); }
+.reset-btn.MuiButton-root {
+  margin-top: 1.5rem !important;
+  color: var(--text-muted) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 12px !important;
+  padding: 0.6rem 2rem !important;
+  text-transform: none !important;
 }
 
-/* Mobile tweaks */
+.reset-btn.MuiButton-root:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: var(--text-main) !important;
+}
+
+/* Data Container */
+.data-container {
+  opacity: 0;
+  transform: translateY(20px);
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 0;
+}
+
+.data-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 800px;
+  padding-top: 2rem;
+}
+
+/* Main Temperature Display */
+.main-temp {
+  margin-bottom: 2rem;
+}
+
+.main-temp h2 {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.main-temp .feels-like {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Grid Layout for details */
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.data-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.data-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.data-card .icon {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.data-card .info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.data-card .label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.data-card .value {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Animations */
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Adjustments */
 @media (max-width: 480px) {
-  .search-box { padding: 1.25rem; width: 94vw; }
-  .search-box h1 { font-size: 2rem; }
-  .search-box h2 { font-size: 1.4rem; }
-  .data p { font-size: 1rem; }
+  .search-box {
+    padding: 2rem 1.5rem;
+    width: 92vw;
+  }
+
+  .search-box h1 {
+    font-size: 1.8rem;
+  }
+
+  .main-temp h2 {
+    font-size: 3.5rem;
+  }
+
+  .data-grid {
+    gap: 0.75rem;
+  }
+
+  .data-card {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .data-card .icon {
+    font-size: 1.5rem;
+  }
+
+  .data-card .value {
+    font-size: 1.1rem;
+  }
 }
